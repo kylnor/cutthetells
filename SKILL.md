@@ -1,10 +1,10 @@
 ---
 name: cutthetells
 description: >
-  Strip AI tells from writing without flattening it or inventing facts. A three-pass
-  cleanup with a deterministic scan, judged rewrite, and fidelity guard. Use to clean
-  a draft or remove AI tells. Includes an optional reader check for finished copy when
-  requested. It does not iterate against GPTZero, Turnitin, or Originality scores.
+  Strip AI tells from writing without flattening it or inventing facts. Use to clean
+  a draft or remove AI tells. Scan, rewrite, check fidelity, then always review the
+  finished copy from the reader's perspective. It does not iterate against GPTZero,
+  Turnitin, or Originality scores.
 license: MIT
 metadata:
   version: 1.0.0
@@ -29,7 +29,7 @@ Corollary: **do not optimize against a detector.** No "rewrite until the score g
 loop. That is an arms race that produces mangled text and teaches nothing. Fix the writing;
 ignore the scores.
 
-## The three passes
+## The four passes
 
 ### Pass 1 - deterministic scan (mechanical, no taste)
 
@@ -166,11 +166,11 @@ Then apply the judgment checks the tool can't:
 When a needed fact is missing, leave a visible placeholder - `[ADD VERIFIED METRIC]` -
 never a guess.
 
-### Optional final step: review what the reader sees
+### Pass 4 - review what the reader sees
 
-When the user asks for a final copy review, use the rendered article, post, or page if supplied.
-Otherwise review the finished copy they provided. Run this after the fidelity guard when cleaning
-a draft. For a review-only request, start here and leave the text as supplied.
+Run this on every finished draft after the fidelity guard, even when the user only asks for
+clean copy. Use the rendered preview when it contains the latest revision. Otherwise review
+the finished text. For a review-only request, start here and leave the text as supplied.
 
 1. Does the opening give the reader the point or a scene that earns its space?
 2. Can the reader find what they came for by scanning the headings? Flag redundant labels,
@@ -206,7 +206,9 @@ exceptions, not AI-written - don't "fix" it into sounding generated.
 
 ## Output shape
 
-- **Final copy review**: return editorial suggestions as described above. Apply them only if requested.
+- **Final reader review**: show suggestions separately where the response format allows
+  notes. Apply them only if requested. If the user asks for copy only, run the review
+  silently and return the copy in the requested format.
 - **Pasted text**: show the rewrite. If asked, show the scan findings and the fidelity diff.
 - **Editing a file**: edit in place, report a one-line summary of what changed and any
   `compare` drift.

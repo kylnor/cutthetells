@@ -18,7 +18,7 @@ the writing; ignore the score.
 Several tools in this space ship a detector-evasion core. Every one of them was read during
 the teardown that produced cutthetells, and every one of those cores was left out on purpose.
 
-## The three passes
+## The four passes
 
 **Pass 1, deterministic scan.** No taste, no model, no network. `scripts/cutthetells_scan.py`
 flags what can be flagged mechanically and cites the corpus study behind each severity tier
@@ -58,10 +58,10 @@ reports what the revision invented or dropped. On top of it sit the judgment che
 cannot make: certainty is preserved, load-bearing caveats survive, no new specifics,
 and no inversion or role-swap.
 
-**Optional final step, reader review.** Ask for a final copy review after cleanup or provide
-a finished preview for review on its own. The skill checks the opening, headings, internal
-terms, and ending, plus badges or emoji where present. It returns at most three suggestions
-anchored in the reader-facing wording. You decide which edits to apply.
+**Pass 4, reader review.** Runs every time after the fidelity check. The skill checks the
+opening, headings, internal terms, and ending, plus badges or emoji where present. It can
+show up to three suggestions anchored in the reader-facing wording. You decide which
+edits to apply.
 
 ## Options
 
