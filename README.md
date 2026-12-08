@@ -2,7 +2,9 @@
 
 Strip AI tells from writing without flattening it or inventing facts.
 
-Home, interactive examples, and direct `.zip` download: [elorati.com/cutthetells](https://elorati.com/cutthetells/) (an [Elorati](https://elorati.com/) project).
+See [interactive examples](https://elorati.com/cutthetells/) or download the skill from the
+[latest release](https://github.com/kylnor/cutthetells/releases/latest). Cut the Tells is an
+[Elorati](https://elorati.com/) project.
 
 cutthetells is a skill, not an app: a rulebook a capable model executes, with one stdlib Python
 helper for the mechanical layer. Point it at an essay, a draft, or generated copy. It makes
