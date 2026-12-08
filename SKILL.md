@@ -1,15 +1,13 @@
 ---
 name: cutthetells
 description: >
-  Strip AI tells from writing without flattening it or inventing facts. A three-pass
-  pipeline - deterministic scan, judged rewrite, fidelity guard - merged best-of-breed
-  from a full-source teardown of the open humanizer field. Use when text needs to read
-  like a person wrote it:
-  de-AI an essay, clean a draft, kill the tells in generated copy. NOT a detector-bypass
-  tool - it does not iterate against GPTZero/Turnitin/Originality scores, by design.
+  Strip AI tells from writing without flattening it or inventing facts. Use to clean
+  a draft or remove AI tells. Scan, rewrite, check fidelity, then always review the
+  finished copy from the reader's perspective. It does not iterate against GPTZero,
+  Turnitin, or Originality scores.
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # cutthetells
@@ -31,7 +29,7 @@ Corollary: **do not optimize against a detector.** No "rewrite until the score g
 loop. That is an arms race that produces mangled text and teaches nothing. Fix the writing;
 ignore the scores.
 
-## The three passes
+## The four passes
 
 ### Pass 1 - deterministic scan (mechanical, no taste)
 
@@ -168,6 +166,29 @@ Then apply the judgment checks the tool can't:
 When a needed fact is missing, leave a visible placeholder - `[ADD VERIFIED METRIC]` -
 never a guess.
 
+### Pass 4 - review what the reader sees
+
+Run this on every finished draft after the fidelity guard, even when the user only asks for
+clean copy. Use the rendered preview when it contains the latest revision. Otherwise review
+the finished text. For a review-only request, start here and leave the text as supplied.
+
+1. Does the opening give the reader the point or a scene that earns its space?
+2. Can the reader find what they came for by scanning the headings? Flag redundant labels,
+   visible drafting tags, and copy that repeats an adjacent heading or button.
+3. Does any internal term hide what happens for the reader? Keep names and technical terms
+   the reader needs to recognize or use.
+4. Does the ending add a useful next step or closing thought? Flag a second conclusion or
+   a generic call to action that competes with the real one.
+5. If badges or emoji appear, do they communicate a real state, help navigation, or carry
+   deliberate voice? Consider the actual medium and audience.
+
+Give up to three suggestions with the exact original wording, a cut or replacement, and a
+short reason. Preserve facts, uncertainty, and deliberate voice. Flag claims that need a
+source instead of replacing them with guesses. If nothing earns an edit, say so. If the
+user asks you to apply a suggestion, run the fidelity guard on the revised copy.
+
+Adapted for prose from [birep's LLM UI Smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb).
+
 ## What NOT to flag (restraint, made explicit)
 
 Most tools in this space have no brake and end up flattening real human quirks - technical
@@ -185,6 +206,9 @@ exceptions, not AI-written - don't "fix" it into sounding generated.
 
 ## Output shape
 
+- **Final reader review**: show suggestions separately where the response format allows
+  notes. Apply them only if requested. If the user asks for copy only, run the review
+  silently and return the copy in the requested format.
 - **Pasted text**: show the rewrite. If asked, show the scan findings and the fidelity diff.
 - **Editing a file**: edit in place, report a one-line summary of what changed and any
   `compare` drift.

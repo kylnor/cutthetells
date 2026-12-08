@@ -2,7 +2,9 @@
 
 Strip AI tells from writing without flattening it or inventing facts.
 
-Home, interactive examples, and direct `.zip` download: [elorati.com/cutthetells](https://elorati.com/cutthetells/) (an [Elorati](https://elorati.com/) project).
+See [interactive examples](https://elorati.com/cutthetells/) or download the skill from the
+[latest release](https://github.com/kylnor/cutthetells/releases/latest). Cut the Tells is an
+[Elorati](https://elorati.com/) project.
 
 cutthetells is a skill, not an app: a rulebook a capable model executes, with one stdlib Python
 helper for the mechanical layer. Point it at an essay, a draft, or generated copy. It makes
@@ -18,7 +20,7 @@ the writing; ignore the score.
 Several tools in this space ship a detector-evasion core. Every one of them was read during
 the teardown that produced cutthetells, and every one of those cores was left out on purpose.
 
-## The three passes
+## The four passes
 
 **Pass 1, deterministic scan.** No taste, no model, no network. `scripts/cutthetells_scan.py`
 flags what can be flagged mechanically and cites the corpus study behind each severity tier
@@ -57,6 +59,11 @@ It diffs facts between draft and rewrite, numbers, dates, proper names, URLs, ci
 reports what the revision invented or dropped. On top of it sit the judgment checks a tool
 cannot make: certainty is preserved, load-bearing caveats survive, no new specifics,
 and no inversion or role-swap.
+
+**Pass 4, reader review.** Runs every time after the fidelity check. The skill checks the
+opening, headings, internal terms, and ending, plus badges or emoji where present. It can
+show up to three suggestions anchored in the reader-facing wording. You decide which
+edits to apply.
 
 ## Options
 
