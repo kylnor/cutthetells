@@ -58,6 +58,11 @@ reports what the revision invented or dropped. On top of it sit the judgment che
 cannot make: certainty is preserved, load-bearing caveats survive, no new specifics,
 and no inversion or role-swap.
 
+**Optional final step, reader review.** Ask for a final copy review after cleanup or provide
+a finished preview for review on its own. The skill checks the opening, headings, internal
+terms, and ending, plus badges or emoji where present. It returns at most three suggestions
+anchored in the reader-facing wording. You decide which edits to apply.
+
 ## Options
 
 `--ban-emdash` treats every em and en dash as always-fix. **Off by default.** Out of the box
