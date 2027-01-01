@@ -62,8 +62,9 @@ license you have to act on it:
 - **cluster** - fix ONLY at density (2+ in a paragraph, or 3+ per 150 words). A lone
   "leverage" or one "however" in otherwise human prose is not a tell. This is the single
   most important discipline in the whole skill. Isolated hits are not confessions.
-- **context** - a signal, never an auto-fix. Structural flags (connector density, uniform
-  sentence length) point you at a paragraph to reread; they don't tell you what to change.
+- **context** - a signal, never an auto-fix. The structural flag (connector
+  density) points you at a paragraph to reread; it doesn't tell you what to change.
+  Sentence length is not scored. Never break complete sentences into fragments to pass a scan.
 
 ### Pass 2 - judged rewrite (where the taste lives)
 
