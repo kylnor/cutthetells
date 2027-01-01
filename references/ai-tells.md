@@ -66,8 +66,8 @@ PubMed abstracts; Liang et al. 2024 on 950K papers). Higher tier = stronger sign
   sentences would do.
 - "In conclusion" / "In summary" / "Ultimately" summary paragraphs that restate.
 - Section headings in Title Case; "Challenges and Future Prospects"-style boilerplate headers.
-- Uniform paragraph and sentence length (low burstiness). Human writing varies; LLM output
-  clusters in the 10-30 token range.
+- Sentence-length variance is not a quality target. Do not manufacture burstiness.
+  Similar lengths alone say nothing about whether the writing works.
 - Inline-header vertical lists where prose would read better.
 - Numbered list inflation: "Three key takeaways", "Five things to know", "the top seven".
   Numbered lists are structurally safe, so the model defaults to them. Only number a list
