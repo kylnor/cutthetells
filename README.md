@@ -37,8 +37,7 @@ Every finding carries a **bar-tag** for how much license you have to act on it:
   invisible characters, unfilled placeholders.
 - `cluster` fix only at density, 2 or more per paragraph. A lone "leverage" in otherwise
   human prose is not a confession. This is the single most important discipline in the tool.
-- `context` a signal to reread, never an auto-fix. Connector density, sentence-length
-  uniformity.
+- `context` a signal to reread, never an auto-fix. Connector density can prompt a reread; sentence-length uniformity is not scored.
 
 **Pass 2, judged rewrite.** Where the taste lives. A supplied writing sample outranks every
 default rule in the skill. The catalog in `references/ai-tells.md` covers vocabulary,
@@ -116,3 +115,5 @@ out to be, and what cutthetells took from it or refused to.
 ## License
 
 MIT. See `LICENSE`.
+
+Sentence-length variance is not scored. Similar sentence lengths do not establish an AI tell, and shortening prose into fragments to alter a score makes it worse. Keep complete thoughts and endings that follow from the explanation.

@@ -22,7 +22,7 @@ Bar-tags (borrowed from human-copywrite): how confident a hit is.
   cluster  fix only at density (2+/paragraph or 3+/150 words) - a lone one is fine
   context  a signal, never auto-fix - needs a human/LLM to judge in context
 """
-import sys, re, json, argparse, statistics
+import sys, re, json, argparse
 from dataclasses import dataclass, field, asdict
 
 # ---------------------------------------------------------------------------
@@ -242,12 +242,11 @@ def scan_text(text, ban_emdash=False):
     return findings
 
 # ---------------------------------------------------------------------------
-# structural checks (from llmstrip): connector density + low burstiness.
+# structural checks: connector density only. Sentence-length variance is not a tell.
 # These catch what word-lists miss. bar=context - a signal, never auto-fix.
 # ---------------------------------------------------------------------------
 _CONNECTORS = ("however", "moreover", "furthermore", "additionally", "therefore",
                "consequently", "thus", "hence", "nevertheless", "nonetheless")
-_SENT_SPLIT = re.compile(r"[.!?]+(?:\s+|$)")
 
 def _structural(text):
     out = []
@@ -263,15 +262,9 @@ def _structural(text):
             out.append(Finding(line, 1, "medium", "context", f"{conn} discourse connectors",
                                None, "connector density >=3 reads as machine transitions",
                                "Rosenfeld 2024", "structural"))
-        sents = [s for s in _SENT_SPLIT.split(p) if len(s.split()) > 2]
-        if len(sents) >= 4:
-            lens = [len(s.split()) for s in sents]
-            if statistics.mean(lens) > 5 and statistics.pstdev(lens) < 3.0:
-                line, col = _linecol(text, pstart)
-                out.append(Finding(line, 1, "medium", "context",
-                                   f"sentence-length stdev {statistics.pstdev(lens):.1f}",
-                                   None, "uniform sentence length = low burstiness (LLM tell)",
-                                   "Rosenfeld 2024", "structural"))
+        # Do not score sentence-length variance. Complete, natural sentences can
+        # have similar lengths. Requiring variance rewards arbitrary fragments,
+        # especially when publication gates require zero findings of any bar.
     return out
 
 # ---------------------------------------------------------------------------
